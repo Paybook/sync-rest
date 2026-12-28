@@ -94,7 +94,7 @@ Para entender como está estructurada nuestra cuenta de Paybook Sync y con ello 
 Cuando creamos una cuenta de Paybook Sync se nos proporcionó una API key, por ejemplo:
 
 ```
-api_key = 7767a4a04f990e9231bafc949e8ca08a
+api_key = <API_KEY>
 ```
 
 Este API key lo podemos visualizar como la contraseña o llave de acceso a los servicios de Paybook Sync. Únicamente a través de ella podremos consultar la información de las instituciones que sincronicemos así como hacer las configuraciones necesarias para que esto último pueda ser posible.
@@ -231,7 +231,7 @@ Y obtendremos una respuesta como la siguiente:
 Dentro de los parámetros de la sesión está el token,
 
 ````
-token = 4cacd8126db956631cde03f234544bf5
+token = <TOKEN>
 ````
 
 El valor de este token es el que podemos usar para autenticarnos con el API en vez de usar nuestro API key.
