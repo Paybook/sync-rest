@@ -536,9 +536,9 @@ Toda esta información la podemos obtener a través de los datos que el API nos 
   "response": {
     "id_credential": "57acf8520b212aa25b8b456a",
     "username": "t**t",
-    "ws": "wss://sync.paybook.com/v1/status/57acf8520b212a835a8b4596",
-    "status": "https://sync.paybook.com/v1/jobs/57acf8520b212a835a8b4596/status",
-    "twofa": "https://sync.paybook.com/v1/jobs/57acf8520b212a835a8b4596/twofa"
+    "ws": "wss://opendata-api.syncfy.com/v1/status/57acf8520b212a835a8b4596",
+    "status": "https://opendata-api.syncfy.com/v1/jobs/57acf8520b212a835a8b4596/status",
+    "twofa": "https://opendata-api.syncfy.com/v1/jobs/57acf8520b212a835a8b4596/twofa"
   }
 }
 ```

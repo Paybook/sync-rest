@@ -34,7 +34,7 @@
 						"type": "text/javascript",
 						"exec": [
 							"",
-							"postman.setGlobalVariable(\"sync_head_url\", \"https://sync.paybook.com/v1/\");",
+							"postman.setGlobalVariable(\"sync_head_url\", \"https://opendata-api.syncfy.com/v1/\");",
 							"postman.setGlobalVariable(\"sync_username\", \"postman_test\");"
 						]
 					}
