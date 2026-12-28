@@ -94,7 +94,7 @@ Para entender como está estructurada nuestra cuenta de Paybook Sync y con ello 
 Cuando creamos una cuenta de Paybook Sync se nos proporcionó una API key, por ejemplo:
 
 ```
-api_key = 7767a4a04f990e9231bafc949e8ca08a
+api_key = <API_KEY>
 ```
 
 Este API key lo podemos visualizar como la contraseña o llave de acceso a los servicios de Paybook Sync. Únicamente a través de ella podremos consultar la información de las instituciones que sincronicemos así como hacer las configuraciones necesarias para que esto último pueda ser posible.
@@ -134,36 +134,52 @@ En nuestra colección de Postman podemos seleccionar la primer petición "Get us
 
    <p align="center"><img src="https://github.com/Paybook/sync-rest/blob/master/src/req1.png" width="200" height="200"></p>
 
-Una vez que hallamos seleccionado está petición podemos observar la estructura de ésta:
-
-   <p align="center"><img src="https://github.com/Paybook/sync-rest/blob/master/src/postman.png" width="500" height="300"></p>
-
 A continuación se describen brevemente los componentes básicos que estaremos analizando a lo largo del tutorial:
 
-1. Aquí se selcciona el método/verbo de HTTP de la consulta.
-2. Aquí se selecciona la URL del API (en este caso siempre será la de Paybook Sync i.e. https://opendata-api.syncfy.com/v1/<endpoint>)
-3. Este botón "Params" es para abrir la interfaz para introducir los parámetros que queramos enviar en [query string](https://en.wikipedia.org/wiki/Query_string) (ver punto 5)
-4. Este botón "Send" lo oprimiremos cada vez que queramos realizar la consulta
-5. En esta sección introducimos cada uno de los parámetros a enviar en [query string](https://en.wikipedia.org/wiki/Query_string).
-6. Body, en esta sección introducimos cada uno de los parámetros a enviar en el [body](http://stackoverflow.com/questions/14551194/how-are-parameters-sent-in-an-http-post-request) (únicamente habilitado en peticiones con método/verbo POST).
+1. **Método:** el método/verbo de HTTP de la consulta.
+2. **URL:** la URL del API (en este caso siempre será la de Paybook Sync i.e. https://opendata-api.syncfy.com/v1/<endpoint>)
+3. **Params:** los parámetros que queramos enviar en [query string](https://en.wikipedia.org/wiki/Query_string).
+4. **Headers:** los encabezados, por ejemplo `Authorization`, donde va la autenticación.
+5. **Body:** los parámetros a enviar en el [body](http://stackoverflow.com/questions/14551194/how-are-parameters-sent-in-an-http-post-request) (únicamente habilitado en peticiones con método/verbo POST).
+6. **Send:** el botón que realiza la consulta.
 
-Entonces una vez que hemos entendido la estructura básica de Postman, veremos que para la consulta de usuarios la petición se configura de la siguiente manera:
+***Importante:*** envía siempre tu API key o tu token en el encabezado `Authorization`, como en los ejemplos de este tutorial. En la URL pueden quedar registrados.
 
-   <p align="center"><img src="https://github.com/Paybook/sync-rest/blob/master/src/get_users.png" width="600" height="100"></p>
+Entonces, una vez que hemos entendido la estructura básica, la consulta de usuarios se hace de la siguiente manera:
+
+```bash
+curl --request GET 'https://opendata-api.syncfy.com/v1/users' \
+--header 'Authorization: api_key api_key=<API_KEY>'
+```
 
 Esto indica que estamos:
 
 - Usando el método/verbo ***GET*** (ya que estamos consultando)
 - Consultando el endpoint de Paybook Sync ***/users*** (https://opendata-api.syncfy.com/v1/users)
-- Mandando como ***parámetro en [query string](https://en.wikipedia.org/wiki/Query_string) nuestro api_key***.
+- Mandando ***nuestro api_key en el encabezado `Authorization`***.
 
 ***Importante:*** si usted no está haciendo uso de Postman es importante identificar estos valores para que pueda hacer las peticiones con la herramienta de su elección.
 
-Al momento de dar clic en "Send" se hace la petición al API. Y en la parte inferior de la pantalla (recuadro azul en la imagen) observaremos la respuesta del API, es decir, la lista de usuarios ligados a nuestra API Key:
+Al momento de dar clic en "Send" se hace la petición al API. Y en la parte inferior de la pantalla observaremos la respuesta del API, es decir, la lista de usuarios ligados a nuestra API Key:
 
-   <p align="center"><img src="https://github.com/Paybook/sync-rest/blob/master/src/resp1.png" width="500" height="300"></p>
+```json
+{
+  "code": 200,
+  "status": true,
+  "message": null,
+  "response": [
+    {
+      "id_user": "5760af560b212a3a058b4568",
+      "id_external": null,
+      "name": "José Ochoa",
+      "dt_create": 1465954134,
+      "dt_modify": 1469583475
+    }
+  ]
+}
+```
 
-Es importante mencionar que para ver está respuesta tendremos que estar situados en la pestaña "Body" (recuadro verde). Ojo, si en un principio no has creado usuarios la respuesta te debe regresar un arreglo vacio, puesto que todavía no hay usuarios ligados a tu API key, es decir,
+Es importante mencionar que para ver está respuesta tendremos que estar situados en la pestaña "Body". Ojo, si en un principio no has creado usuarios la respuesta te debe regresar un arreglo vacio, puesto que todavía no hay usuarios ligados a tu API key, es decir,
 
 ```
 {
@@ -193,15 +209,20 @@ Cualquier petición que hagamos al API de Sync (en cualquier endpoint, con cualq
 
 Para crear un usuario podemos seleccionar en la colección de Postman la segunda petición *Creates a new user*:
 
-   <p align="center"><img src="https://github.com/Paybook/sync-rest/blob/master/src/creates_user.png" width="600" height="200"></p>
+```bash
+curl --request POST 'https://opendata-api.syncfy.com/v1/users' \
+--header 'Authorization: api_key api_key=<API_KEY>' \
+--header 'Content-Type: application/json' \
+--data '{ "name": "José Ochoa" }'
+```
 
-Aquí, a diferencia de la consulta de usuarios, estamos enviando los parámetros en Body, sin embargo las demás especificaciones son iguales.
+Aquí, a diferencia de la consulta de usuarios, estamos enviando el nombre en Body, sin embargo las demás especificaciones son iguales.
 
 Esto indica que estamos:
 
 - Usando el método/verbo ***POST*** (ya que estamos creando)
 - Consultando el endpoint de Paybook Sync ***/users*** (https://opendata-api.syncfy.com/v1/users)
-- Estamos mandando como ***parámetro en el [body](http://stackoverflow.com/questions/14551194/how-are-parameters-sent-in-an-http-post-request) nuestro api_key así como el nombre del usuario*** que vamos a crear.
+- Mandando nuestro api_key en el encabezado `Authorization` y, ***en el [body](http://stackoverflow.com/questions/14551194/how-are-parameters-sent-in-an-http-post-request), el nombre del usuario*** que vamos a crear.
 
 Y podremos ver una respuesta como la siguiente:
 
@@ -222,7 +243,12 @@ Otro de los conceptos que es importante que entendamos es el manejo de sesiones.
 
 Otro modo de autenticarte con el API es por medio de una sesión. La diferencia particular es que una sesión va ligada directamente a un usuario y únicamente puede consultar o actualizar la información de éste (a diferencia del API key con la que puedes consultar todo). Para iniciar una sesión puedes seleccionar en Postman la petición *Inits Session*:
 
-   <p align="center"><img src="https://github.com/Paybook/sync-rest/blob/master/src/inits_session.png" width="600" height="100"></p>
+```bash
+curl --request POST 'https://opendata-api.syncfy.com/v1/sessions' \
+--header 'Authorization: api_key api_key=<API_KEY>' \
+--header 'Content-Type: application/json' \
+--data '{ "id_user": "<ID_USER>" }'
+```
 
 Y obtendremos una respuesta como la siguiente:
 
@@ -231,7 +257,7 @@ Y obtendremos una respuesta como la siguiente:
 Dentro de los parámetros de la sesión está el token,
 
 ````
-token = 4cacd8126db956631cde03f234544bf5
+token = <TOKEN>
 ````
 
 El valor de este token es el que podemos usar para autenticarnos con el API en vez de usar nuestro API key.
@@ -276,7 +302,10 @@ Entonces las instituciones que Mateo tendría que sincronizar para sus clientes 
 
 Entonces, como se ve en el diagrama anterior, las instituciones que Mateo quiera sincronizar para sus usuarios las tiene que obtener del conjunto de catálogo de instituciones de Paybook Sync (catálogo predefinido). Para esto podemos hacer el siguiente llamado al API. Selecciona en Postman *Get testing sites (institutions)*:
 
-   <p align="center"><img src="https://github.com/Paybook/sync-rest/blob/master/src/catalogues.png" width="600" height="100"></p>
+```bash
+curl --request GET 'https://opendata-api.syncfy.com/v1/catalogues/sites?is_test=true' \
+--header 'Authorization: TOKEN token=<TOKEN>'
+```
 
 Es importante mencionar que en este caso se están consultando el conjunto de catálogos de prueba que Paybook Sync pone a nuestra disposición, es por eso que se está mandando el parámetro ***"is_test" en true***. Si se quiere consultar el conjunto de catálogos de producción únicamente hay que omitir enviar el parámetro ***"is_test"***. También note como en este caso la autenticación la estamos haciendo por medio del ***token***.
 
@@ -491,11 +520,32 @@ La misma lógica se tiene que realizar para sincronizar cualquier institución. 
 
 Entonces una vez que sabemos todo esto para crear unas credenciales podemos hacer lo siguiente (en Postman *Create a new credentials*):
 
-   <p align="center"><img src="https://github.com/Paybook/sync-rest/blob/master/src/credentials.png" width="600" height="150"></p>
+```bash
+curl --request POST 'https://opendata-api.syncfy.com/v1/credentials/pulls' \
+--header 'Authorization: TOKEN token=<TOKEN>' \
+--header 'Content-Type: application/json' \
+--data '{
+  "id_site": "<ID_SITE>",
+  "credentials": { "username": "test", "password": "test" }
+}'
+```
 
 La creación de credenciales nos dará una respuesta como la siguiente:
 
-   <p align="center"><img src="https://github.com/Paybook/sync-rest/blob/master/src/resp_cred.png" width="600" height="150"></p>
+```json
+{
+  "code": 200,
+  "status": true,
+  "message": null,
+  "response": {
+    "id_credential": "57acf8520b212aa25b8b456a",
+    "username": "t**t",
+    "ws": "wss://opendata-api.syncfy.com/v1/status/57acf8520b212a835a8b4596",
+    "status": "https://opendata-api.syncfy.com/v1/jobs/57acf8520b212a835a8b4596/status",
+    "twofa": "https://opendata-api.syncfy.com/v1/jobs/57acf8520b212a835a8b4596/twofa"
+  }
+}
+```
 
 Los distintos valores que vemos en la respuesta y como estos se utilizan los analizaremos en las siguientes secciones.
 
@@ -536,9 +586,9 @@ Toda esta información la podemos obtener a través de los datos que el API nos 
   "response": {
     "id_credential": "57acf8520b212aa25b8b456a",
     "username": "t**t",
-    "ws": "wss://sync.paybook.com/v1/status/57acf8520b212a835a8b4596",
-    "status": "https://sync.paybook.com/v1/jobs/57acf8520b212a835a8b4596/status",
-    "twofa": "https://sync.paybook.com/v1/jobs/57acf8520b212a835a8b4596/twofa"
+    "ws": "wss://opendata-api.syncfy.com/v1/status/57acf8520b212a835a8b4596",
+    "status": "https://opendata-api.syncfy.com/v1/jobs/57acf8520b212a835a8b4596/status",
+    "twofa": "https://opendata-api.syncfy.com/v1/jobs/57acf8520b212a835a8b4596/twofa"
   }
 }
 ```
@@ -547,7 +597,10 @@ En este caso únicamente explicaremos la propiedad "status". Las demás están f
 
 La propiedad ***"status"*** es una URL específica que Paybook Sync nos crea para qué, a través de ella, podamos consultar precisamente eso, el estatus de la sincronización de las credenciales que hemos creado. En Postman podemos seleccionar la petición *Check credentials sync status*
 
-   <p align="center"><img src="https://github.com/Paybook/sync-rest/blob/master/src/status.png" width="600" height="150"></p>
+```bash
+curl --request GET 'https://opendata-api.syncfy.com/v1/jobs/<ID_JOB>/status' \
+--header 'Authorization: TOKEN token=<TOKEN>'
+```
 
 Cuya respuesta es una serie de códigos (códigos de estatus de sincronización):
 
@@ -562,7 +615,10 @@ Partícularmente si hemos sincronizado una institución de prueba Normal, podemo
 
 Una vez que hemos creado credenciales, monitoreado su estatus y verficado que la sincronización haya terminado exitósamente (código 200 en status), podemos consultar las transacciones de esa cuenta en específico. En Postman podemos seleccionar la petición *Get transactions* y ejecutarla.
 
-   <p align="center"><img src="https://github.com/Paybook/sync-rest/blob/master/src/transactions.png" width="600" height="150"></p>
+```bash
+curl --request GET 'https://opendata-api.syncfy.com/v1/transactions?id_credential=<ID_CREDENTIAL>' \
+--header 'Authorization: TOKEN token=<TOKEN>'
+```
 
 Nótese como estamos consultando las transacciones filtrando por id_credential esto quiere decir que únicamente queremos consultar las transacciones que se han sincronizado para la cuenta cuyas credenciales son aquellas cuyo id es id_credential. De esta misma manera podríamos filtrar por id_site para alguna institución, id_account para alguna cuenta, etc. Igual es importante mencionar que como la autenticación se está haciendo por token de sesión y éste está relacionado con un usuario específico (aquel que se utilizó al crear la sesión) automáticamente esta consulta regresa transacciones pertenecientes a ese usuario.
 
