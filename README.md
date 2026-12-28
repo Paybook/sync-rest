@@ -143,7 +143,7 @@ A continuación se describen brevemente los componentes básicos que estaremos a
 5. **Body:** los parámetros a enviar en el [body](http://stackoverflow.com/questions/14551194/how-are-parameters-sent-in-an-http-post-request) (únicamente habilitado en peticiones con método/verbo POST).
 6. **Send:** el botón que realiza la consulta.
 
-***Importante:*** envía siempre tu API key o tu token en el encabezado `Authorization`, como en los ejemplos de este tutorial. Algunas peticiones de la colección de Postman todavía los envían en la URL, donde pueden quedar registrados.
+***Importante:*** envía siempre tu API key o tu token en el encabezado `Authorization`, como en los ejemplos de este tutorial. En la URL pueden quedar registrados.
 
 Entonces, una vez que hemos entendido la estructura básica, la consulta de usuarios se hace de la siguiente manera:
 
